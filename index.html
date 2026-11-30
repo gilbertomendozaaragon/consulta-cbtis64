@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https: http://localhost:*; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Consulta escolar · CBTis 64</title><link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="brand"><span class="seal" aria-hidden="true">64</span><div><strong data-school>CBTis 64</strong><span>Portal de consulta escolar</span></div></div><span class="header-tag">Servicios Escolares</span></header>
+<main>
+<section id="login-view" class="welcome">
+<div class="intro"><p class="eyebrow">TU AVANCE, A TU ALCANCE</p><h1>Un espacio para<br>seguir tu aprendizaje.</h1><p class="lead">Consulta tus calificaciones y asistencias de los tres periodos, desde cualquier dispositivo.</p><div class="features"><div><span class="feature-icon">01</span><p><b>Calificaciones</b><br>Resultados por asignatura y periodo.</p></div><div><span class="feature-icon">02</span><p><b>Asistencias</b><br>Registros de asistencia de cada materia.</p></div><div><span class="feature-icon">03</span><p><b>Reporte personal</b><br>Imprime o guarda tu consulta como PDF.</p></div></div><p class="intro-foot">CBTis 64 · Navojoa, Sonora</p></div>
+<div class="login-card"><span class="small-label">ACCESO DE ESTUDIANTES</span><h2>Consulta tu avance</h2><p>Ingresa los datos de acceso que te proporcionó el plantel.</p><form id="login-form"><label for="control">Número de control</label><input id="control" name="control" autocomplete="username" inputmode="numeric" maxlength="30" placeholder="Escribe tu número de control" required><label for="password">Contraseña</label><div class="password-wrap"><input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" placeholder="Escribe tu contraseña" required><button id="show-password" type="button" class="show" aria-pressed="false">Mostrar</button></div><p class="hint">Si el plantel te indicó usar tu CURP, escribe sus primeros cuatro caracteres.</p><p id="error" class="error" role="alert" hidden></p><button id="submit" class="primary" type="submit">Consultar calificaciones</button></form><div id="demo-note" class="demo-note" hidden><b>Versión de demostración</b><p>Solo contiene información ficticia.</p><button id="demo-button" type="button" class="text-button">Explorar un ejemplo</button></div><p class="help">¿Necesitas ayuda para ingresar?<br>Acude a Servicios Escolares de tu plantel.</p></div>
+</section>
+<section id="report-view" hidden>
+<div class="report-top"><div><p class="eyebrow">CONSULTA PERSONAL</p><h1>Mi avance académico</h1></div><div class="actions"><button id="print" class="secondary">Imprimir / Guardar PDF</button><button id="logout" class="secondary">Salir</button></div></div>
+<div id="demo-banner" class="notice" hidden>Demostración · Todos los datos de este reporte son ficticios.</div>
+<div class="student-card"><div><span class="small-label">ESTUDIANTE</span><h2 id="student-name"></h2><p id="student-career"></p></div><dl><div><dt>No. de control</dt><dd id="student-control"></dd></div><div><dt>Grupo y turno</dt><dd id="student-group"></dd></div><div><dt>Ciclo reportado</dt><dd id="student-cycle"></dd></div></dl></div>
+<div class="period-bar" role="group" aria-label="Periodo a consultar"><button data-period="all" aria-pressed="true" class="active">Los tres periodos</button><button data-period="0" aria-pressed="false">Periodo 1</button><button data-period="1" aria-pressed="false">Periodo 2</button><button data-period="2" aria-pressed="false">Periodo 3</button></div>
+<div class="metrics"><div><span>Asignaturas en el reporte</span><strong id="subject-count"></strong></div><div><span id="average-label">Promedio de calificaciones numéricas</span><strong id="average"></strong><small>Referencia informativa; excluye AC/NAC y vacíos.</small></div><div><span>Estado de la consulta</span><strong class="metric-text">Reporte de avance</strong><small id="report-status-note"></small></div></div>
+<div class="table-card"><div class="table-heading"><div><h2>Calificaciones y asistencias</h2><p id="table-caption">Consulta los resultados de tus asignaturas.</p></div><span class="table-hint">Desliza para ver todas las columnas</span></div><div class="table-scroll" tabindex="0" role="region" aria-label="Tabla de calificaciones y asistencias"><table id="grades-table"></table></div><div class="legend"><span><b>AC</b> Acreditado</span><span><b>NAC</b> No acreditado</span><span><b>—</b> Sin registro</span></div></div>
+<p class="report-note">Las asistencias se muestran como cantidades registradas en la base, no como porcentajes. Los espacios sin captura no equivalen a cero. Este reporte de consulta no sustituye una boleta oficial.</p><p id="printed-at" class="report-note"></p>
+</section>
+</main><footer><span data-school>CBTis 64</span><span>Consulta de calificaciones y asistencias</span><span>Cuida tus datos. Cierra tu consulta al terminar.</span></footer>
+</body></html>
